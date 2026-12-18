@@ -794,11 +794,24 @@ data=(floor(y)+8)%16</div>
             particleContainer.appendChild(p);
         }
 
+        // MINIATURAS DE RESPALDO (usa imagenes y fotogramas del propio video)
+        const MINIATURAS = ['maxresdefault', 'sddefault', 'hqdefault', '0', '1', '2', '3'];
+        function siguienteMiniatura(img) {
+            var i = parseInt(img.dataset.i || '0', 10) + 1;
+            if (i >= MINIATURAS.length) { img.onerror = null; img.onload = null; return; }
+            img.dataset.i = i;
+            img.src = 'https://i.ytimg.com/vi/' + img.dataset.vid + '/' + MINIATURAS[i] + '.jpg';
+        }
+        function chequearMiniatura(img) {
+            var i = parseInt(img.dataset.i || '0', 10);
+            if (i < 4 && img.naturalWidth <= 120) siguienteMiniatura(img);
+        }
+
         function crearVideoGlow(videoID) {
             return `
                 <div class="glow-box">
                     <div class="video-wrapper" onclick="reproducirYoutube(this, '${videoID}')">
-                        <img src="https://i.ytimg.com/vi/${videoID}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${videoID}/hqdefault.jpg'" alt="Miniatura YouTube">
+                        <img src="https://i.ytimg.com/vi/${videoID}/maxresdefault.jpg" data-vid="${videoID}" data-i="0" onload="chequearMiniatura(this)" onerror="siguienteMiniatura(this)" alt="Miniatura YouTube">
                         <div class="yt-play-btn"><i class="fa-solid fa-play"></i></div>
                     </div>
                 </div>
@@ -845,17 +858,87 @@ data=(floor(y)+8)%16</div>
                     </div>
                     <div class="guide-block">
                         <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
-                        <h3 class="guide-title mc-font">Sexta Guia: Montañas realistas</h3>
-                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
-                        ${crearVideoGlow('rKIXVmqnkYg')}
-                        <p class="guide-desc">Tutorial bien explicado para lograr montañas con un aspecto más realista usando WorldEdit: formas, relieve y acabado.</p>
-                    </div>
-                    <div class="guide-block">
-                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
-                        <h3 class="guide-title mc-font">Septima Guia: Montañas</h3>
+                        <h3 class="guide-title mc-font">Sexta Guia: Montañas</h3>
                         <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
                         ${crearVideoGlow('l8WPHcN_c-g')}
                         <p class="guide-desc">Tutorial de construcción centrado en montañas. Útil para ver otro enfoque y combinar técnicas a la hora de modelar tu terreno.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Septima Guia: Rios, lagos y cascadas</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('hDhSm_grsSk')}
+                        <p class="guide-desc">Cómo trabajar el agua en tus mapas: ríos, cascadas y lagos. Un recurso clave para que el terreno se vea vivo y creíble.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Octava Guia: Lagos bien hechos</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('8ques4kPvlY')}
+                        <p class="guide-desc">Los errores más comunes al construir lagos y cómo evitarlos para lograr orillas y formas más naturales.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Novena Guia: Islas flotantes</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('fIgIGaSZN-M')}
+                        <p class="guide-desc">Paso a paso para crear islas flotantes con WorldEdit, perfectas para mapas de fantasía o zonas de spawn llamativas.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Decima Guia: Voxel Sniper basico</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('N7ZD9kGF_RI')}
+                        <p class="guide-desc">Tutorial básico en español de Voxel Sniper, el plugin de pinceles que muchos builders usan para esculpir el terreno.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 11: Comandos del /brush</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('a8izM6F4ZrA')}
+                        <p class="guide-desc">Repaso de los comandos del /brush de WorldEdit, la base para esculpir y pintar terreno con pinceles.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 12: WorldEdit desde cero</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('7CmFY-fn8Gk')}
+                        <p class="guide-desc">Cómo usar WorldEdit en Minecraft desde lo básico. Recomendado si recién empiezas a trabajar con herramientas de construcción.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 13: Volcan</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('7gjNx8CGm4M')}
+                        <p class="guide-desc">Cómo hacer un volcán en Minecraft con forma, cráter y detalles. Un buen ejercicio para practicar relieve y volumen.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 14: Cascada realista</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('eJjgHL9LgMc')}
+                        <p class="guide-desc">Cómo construir una cascada con aspecto realista: caída de agua, rocas y entorno.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 15: Cascada de estanque natural</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('1DXqX1O1gng')}
+                        <p class="guide-desc">Una cascada con estanque natural, ideal para añadir un punto de interés a cualquier paisaje.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 16: Montañas increibles</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('qv8aGMlMCKE')}
+                        <p class="guide-desc">Ideas y técnicas para construir montañas impactantes en Minecraft, con atención a la silueta y la escala.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 17: Crear un bosque</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('x8YWaPk_uH8')}
+                        <p class="guide-desc">Cómo crear un bosque en tu mundo: distribución de árboles y ambiente para rellenar tus paisajes.</p>
                     </div>
                 `
             },
@@ -916,6 +999,111 @@ data=(floor(y)+8)%16</div>
                         ${crearVideoGlow('zXr_P-2rsLs')}
                         <p class="guide-desc">Primera parte de una casa moderna explicada paso a paso. Sirve para practicar formas limpias, volumetría y distribución.</p>
                     </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Novena Guia: Los mejores arboles</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('koKJsMCOkBA')}
+                        <p class="guide-desc">Cómo hacer buenos árboles de forma fácil y rápida, con consejos para que se vean naturales y no repetidos.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Decima Guia: Arbol gigante</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('VOqUC6foY24')}
+                        <p class="guide-desc">Cómo se construye un árbol gigante en Minecraft. Útil para escenarios épicos y estructuras de fantasía.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 11: Arbol gigante con WorldEdit</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('6H4YhpgDank')}
+                        <p class="guide-desc">Tutorial de WorldEdit para crear un árbol gigante, mostrando cómo acelerar la construcción con herramientas.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 12: Casa medieval paso a paso</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('VhT-AUIGL4o')}
+                        <p class="guide-desc">Tutorial paso a paso de una casa medieval: estructura, entramado y distribución de los materiales.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 13: Casa medieval definitiva</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('z4VOCxCuulk')}
+                        <p class="guide-desc">Otra casa medieval explicada paso a paso, ideal para comparar enfoques y quedarte con lo mejor de cada uno.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 14: Casa de fantasia</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('Bv1YhvEid6Y')}
+                        <p class="guide-desc">Cómo construir una casa de estilo fantasía, con formas más libres y detalles llamativos.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 15: Casa rustica</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('x2Wi_1-8ofE')}
+                        <p class="guide-desc">Tutorial para construir una casa rústica: materiales cálidos, madera y piedra, y detalles de entorno.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 16: Casa japonesa</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('dskbrYIhTr8')}
+                        <p class="guide-desc">Paso a paso de una casa japonesa: techos curvos, estructura de madera y detalles característicos.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 17: Casa hongo</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('vg6Wyl9X-zM')}
+                        <p class="guide-desc">Tutorial completo para construir una casa en forma de hongo, un clásico del estilo cuento de hadas.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 18: Torre de magos</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('Zn63tcdsncM')}
+                        <p class="guide-desc">Cómo construir una torre medieval de magos: altura, silueta y detalles para lograr una estructura con carácter.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 19: Guia de tejados</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('lweqP_DFKIo')}
+                        <p class="guide-desc">Una guía de tejados en Minecraft: tipos, pendientes y cómo elegir el que mejor encaja con tu casa.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 20: Todos los tejados</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('DTop-i0Op8s')}
+                        <p class="guide-desc">Guía completa con distintos tipos de tejados para que puedas mezclar y variar tus construcciones.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 21: Interiores</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('FYJEVNEyurk')}
+                        <p class="guide-desc">Guía para construir interiores en Minecraft: distribución, muebles y ambientación de cada habitación.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 22: Ideas de combinacion de bloques</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('lF58PfsTlVc')}
+                        <p class="guide-desc">Ideas de combinaciones de bloques para tus construcciones, útiles para armar paletas coherentes desde el inicio.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 23: Puente medieval</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('RUl0SMm3nNQ')}
+                        <p class="guide-desc">Cómo hacer un puente medieval: arcos, pilares y detalles de piedra que lo hacen verse auténtico.</p>
+                    </div>
                 `
             },
             'texturas': {
@@ -962,6 +1150,125 @@ data=(floor(y)+8)%16</div>
                         ${crearVideoGlow('dkN1cT9fl6w')}
                         <p class="guide-desc">Tutorial sobre muros y paredes en Minecraft. Útil para practicar cómo dar textura y variedad a las superficies grandes.</p>
                     </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Septima Guia: Pintar montañas</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('PQqoRFo8O0E')}
+                        <p class="guide-desc">Cómo pintar montañas de forma casi realista y rápida, con tips de construcción para dar variedad a la roca y al relieve.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Octava Guia: Pintando mundos con WorldEdit</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('TSdbAEKilEQ')}
+                        <p class="guide-desc">Capítulo de una serie sobre WorldEdit dedicado a pintar el terreno y las construcciones con pinceles y mezclas de bloques.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Novena Guia: Texturizar tus builds</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('lghiBkaaSYM')}
+                        <p class="guide-desc">Los fundamentos para texturizar tus construcciones y darles profundidad. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Decima Guia: El tutorial de texturizado</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('hYEpn_ui5XA')}
+                        <p class="guide-desc">Un tutorial pensado como guía general de texturizado, de la teoría a la práctica. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 11: Lleva tus builds al siguiente nivel</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('OZxGg3qXYgk')}
+                        <p class="guide-desc">Cómo subir el nivel de tus construcciones aplicando textura de forma consciente. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 12: Guia definitiva de texturizado</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('gLbyUAurweA')}
+                        <p class="guide-desc">Una guía extensa sobre texturizado de construcciones en Minecraft. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 13: Texturizar edificios</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('8Nvt3r9d_6U')}
+                        <p class="guide-desc">Cómo texturizar edificios para que no se vean planos ni repetitivos. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 14: Texturizar una casa inicial</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('m9oqMyjhaZo')}
+                        <p class="guide-desc">Ejemplo práctico: texturizar una casa inicial de principio a fin. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 15: Textura en paredes</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('5Y5CIcmDCro')}
+                        <p class="guide-desc">Cómo añadir textura a una pared para que gane relieve y variedad. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 16: Paredes y suelos de piedra</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('6i38gwYLfBY')}
+                        <p class="guide-desc">Texturizado de muros y suelos de piedra con mezclas de bloques. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 17: Paredes y suelos de madera</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('A8jc2CajSeY')}
+                        <p class="guide-desc">Texturizado de muros y suelos de madera, con variaciones de tono y veta. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 18: Detallar muros de piedra</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('bQReLmdxUdM')}
+                        <p class="guide-desc">Un método sencillo para detallar muros de piedra y evitar superficies lisas. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 19: Texturizar piedra</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('jU14R5ZGr_w')}
+                        <p class="guide-desc">Cómo texturizar piedra en Minecraft, útil para castillos, acantilados y rocas. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 20: Colorear terreno con WorldEdit</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('rOMXNSEATr8')}
+                        <p class="guide-desc">Cómo colorear y pintar terreno con comandos de WorldEdit, útil para montañas y laderas. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 21: Degradados con pinceles</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('FyykecQBJNU')}
+                        <p class="guide-desc">Cómo hacer degradados de bloques con los pinceles de WorldEdit para pintar superficies grandes. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 22: Teoria del color</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('ED8ZuRG7qIQ')}
+                        <p class="guide-desc">Teoría del color aplicada a Minecraft para elegir paletas que funcionen. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 23: Herramientas de pintado en Axiom</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('odAv2i-Q7pQ')}
+                        <p class="guide-desc">Parte de una serie sobre el modo editor de Axiom, centrada en las herramientas de pintado. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
                 `
             },
             'axiom': {
@@ -993,6 +1300,76 @@ data=(floor(y)+8)%16</div>
                         <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
                         ${crearVideoGlow('Uo78ikmaMug')}
                         <p class="guide-desc">Un vistazo a cómo Axiom cambia la manera de construir en Minecraft y por qué se ha vuelto tan popular entre los builders.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Quinta Guia: Guia completa de Axiom</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('fx2s5CEjX_Y')}
+                        <p class="guide-desc">Guía completa en español de Axiom, comparada con WorldEdit. Recorre las herramientas más importantes del mod.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Sexta Guia: Tutorial y guia total</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('_6tAzh4tN00')}
+                        <p class="guide-desc">Una guía extensa de Axiom con todo lo necesario para dominar el mod. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Septima Guia: Guia completa en ingles</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('1QF-aSqWukU')}
+                        <p class="guide-desc">Recorrido completo por las herramientas de Axiom, ideal para profundizar después de lo básico. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Octava Guia: Axiom para principiantes</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('SrhzC-T0-Yg')}
+                        <p class="guide-desc">Tutorial completo de Axiom para quienes empiezan. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Novena Guia: Mascaras de herramientas</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('zwLmMsRNnXY')}
+                        <p class="guide-desc">Cómo usar las máscaras de herramienta en Axiom para modificar solo los bloques que quieres. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Decima Guia: Blueprints</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('QZ4g4Czv6j0')}
+                        <p class="guide-desc">Cómo guardar y reutilizar tus construcciones con los blueprints de Axiom. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 11: Copiar, pegar y guardar blueprints</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('voQW7GnNf34')}
+                        <p class="guide-desc">Copiar, pegar y guardar tus estructuras con blueprints para reutilizarlas. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 12: Curvas con Pen Path</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('k7ajw9nhvew')}
+                        <p class="guide-desc">Cómo usar el trazado de curvas de Axiom para crear caminos, puentes y formas orgánicas. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 13: Hacer arboles con Axiom</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('pUgQvHY1tVA')}
+                        <p class="guide-desc">Cómo crear árboles de forma rápida usando las herramientas de Axiom. Audio en inglés: activa los subtítulos de YouTube en español.</p>
+                    </div>
+                    <div class="guide-block">
+                        <span class="badge-new"><i class="fa-solid fa-star"></i> Recién Añadido</span>
+                        <h3 class="guide-title mc-font">Guia 14: Montañas con Axiom</h3>
+                        <p class="guide-author">Por: <span>Comunidad de YouTube</span></p>
+                        ${crearVideoGlow('9rzIWefpHlE')}
+                        <p class="guide-desc">Cómo construir montañas de aspecto realista con Axiom. Audio en inglés: activa los subtítulos de YouTube en español.</p>
                     </div>
                 `
             }
